@@ -133,7 +133,7 @@ fun TvShowList(tvShowResponse: State<TvShowState>) {
                 Image(
                     painter = rememberAsyncImagePainter(
                         model = ImageRequest.Builder(LocalContext.current)
-                            .data(data = "https://static.tvmaze.com/uploads/images/original_untouched/81/202627.jpg")
+                            .data(data = imageUrl.original) //"https://static.tvmaze.com/uploads/images/original_untouched/81/202627.jpg"
                             .apply(block = fun ImageRequest.Builder.() {
                                 this.transformations(RoundedCornersTransformation(16f))
                                     .memoryCacheKey(key = imageUrl.original)
@@ -145,7 +145,7 @@ fun TvShowList(tvShowResponse: State<TvShowState>) {
                     ),
                     contentDescription = stringResource(R.string.image_description),
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.clip(CircleShape)
+                    modifier = Modifier.clip(RectangleShape)
                 )
                 Text(
                     text = tvShow.name,

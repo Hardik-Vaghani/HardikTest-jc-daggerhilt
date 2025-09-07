@@ -5,16 +5,17 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.kapt")
     id("com.google.dagger.hilt.android")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 android {
     namespace = "com.example.hardiktestjcdaggerhilt"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.hardiktestjcdaggerhilt"
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -34,11 +35,17 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+//        sourceCompatibility = JavaVersion.VERSION_1_8
+//        targetCompatibility = JavaVersion.VERSION_1_8
+
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+    kotlin {
+        jvmToolchain(21) // or 17, but must match your JDK installed
     }
     kotlinOptions {
-        jvmTarget = "1.8"
+        jvmTarget = "21"//"1.8"
     }
     buildFeatures {
         compose = true
@@ -59,7 +66,7 @@ android {
 
 dependencies {
 
-    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.core:core-ktx:1.17.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.1")
     implementation("androidx.activity:activity-compose:1.9.0")
     implementation(platform("androidx.compose:compose-bom:2023.08.00"))
@@ -83,8 +90,8 @@ dependencies {
 //    kapt "androidx.hilt:hilt-compiler:1.2.0"
 //    implementation "androidx.hilt:hilt-lifecycle-viewmodel:1.0.0-alpha03" ///Error 'dagger.hilt.android.internal.lifecycle.DefaultActivityViewModelFactory' could not be resolved.
     implementation ("androidx.hilt:hilt-navigation-compose:1.2.0")
-    implementation("com.google.dagger:hilt-android:2.49")
-    kapt("com.google.dagger:hilt-compiler:2.49")
+    implementation("com.google.dagger:hilt-android:2.57.1")
+    kapt("com.google.dagger:hilt-compiler:2.57.1")
 
 
     // Compose dependencies
@@ -102,13 +109,13 @@ dependencies {
 
 
     // Coil
-    implementation ("io.coil-kt:coil-compose:2.6.0")
+    implementation ("io.coil-kt:coil-compose:2.7.0")
 
     // Retrofit
-    implementation ("com.squareup.retrofit2:retrofit:2.9.0")
-    implementation ("com.squareup.retrofit2:converter-gson:2.9.0")
-    implementation ("com.squareup.okhttp3:okhttp:5.0.0-alpha.2")
-    implementation ("com.squareup.okhttp3:logging-interceptor:5.0.0-alpha.2")
+    implementation ("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation ("com.squareup.retrofit2:converter-gson:3.0.0")
+    implementation ("com.squareup.okhttp3:okhttp:5.1.0")
+    implementation ("com.squareup.okhttp3:logging-interceptor:5.1.0")
 }
 
 kapt{
